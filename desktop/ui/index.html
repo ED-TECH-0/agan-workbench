@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGAN Workbench</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head><body>
+<aside id="sidebar">
+<div class="brand"><img src="mark.svg" alt="">AGAN<button id="close" aria-label="Close sidebar">×</button></div>
+<button id="fresh">＋ &nbsp; New session</button>
+<h2>Sessions</h2><nav id="sessions" aria-label="Sessions"></nav>
+<div class="foot"><button id="settings">⚙ &nbsp; Model settings</button><small id="privacy">In memory only</small></div>
+</aside>
+<main>
+<header><button id="menu" aria-label="Open sidebar">☰</button><strong id="title">New session</strong><button id="connection">Choose model ⌄</button></header>
+<div id="feed" role="log" aria-live="polite"></div>
+<section id="welcome">
+<img src="mark.svg" alt=""><h1>What are we working on?</h1>
+<p>Ask a question or give the agent a task.</p>
+<div class="ideas">
+<button data-text="Help me plan "><b>↗</b> Plan a project</button>
+<button data-text="Review this code for bugs and explain the risks." data-mode="agent"><b>‹/›</b> Review code</button>
+<button data-text="Explain how "><b>◌</b> Explain a concept</button>
+</div></section>
+<footer>
+<div id="notice" role="status"></div>
+<form id="compose">
+<textarea id="prompt" rows="3" maxlength="8192" placeholder="Message Agan…" aria-label="Message Agan"></textarea>
+<div class="tools"><select id="mode" aria-label="Mode"><option value="chat">Chat</option><option value="agent">Agent</option></select>
+<button type="button" id="attach">＋ File</button><input type="file" id="file" hidden>
+<button type="button" id="remove" hidden></button>
+<button id="send" aria-label="Send message">↑</button></div></form>
+<div class="hint"><span id="scope">Chat uses prior turns in this session.</span><span>Enter to send</span></div>
+</footer></main>
+<dialog id="config"><form id="preferences">
+<h3>Model settings</h3>
+<label>Provider<select id="service"><option value="local">Local server</option><option value="openai">OpenAI</option><option value="openrouter">OpenRouter</option></select></label>
+<label id="local">Server address<input id="endpoint" value="http://127.0.0.1:11434/v1"></label>
+<p id="instructions"></p>
+<label>Model ID<input id="model" list="choices" placeholder="Enter ID or find models" maxlength="200"></label><datalist id="choices"></datalist>
+<button type="button" id="discover">Find models</button>
+<p role="status" id="result"></p>
+<label class="check"><input type="checkbox" id="persist"> Save sessions on this device in plain text</label>
+<p>Turning storage off removes saved sessions. Attached files are never stored separately. Answers may quote them.</p>
+<div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary">Save settings</button></div>
+</form></dialog>
+<dialog id="confirm"><h3>Review request</h3><p id="details"></p><div class="actions"><button id="deny">Cancel</button><button class="primary" id="approve">Allow</button></div></dialog>
+</body></html>

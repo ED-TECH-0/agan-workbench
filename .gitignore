@@ -1,0 +1,9 @@
+/target
+.env*
+*.key
+*.pem
+.agan/
+
+/desktop/target
+/desktop/gen
+/dist

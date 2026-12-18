@@ -1,0 +1,9 @@
+{
+ "productName":"AGAN",
+ "version":"0.1.0",
+ "identifier":"dev.agan.workbench",
+ "build":{"frontendDist":"ui"},
+ "app":{"withGlobalTauri":true,"windows":[{"dragDropEnabled":false,"title":"AGAN","width":1120,"height":760,"minWidth":440,"minHeight":540}],
+ "security":{"csp":"default-src 'self'; connect-src ipc: http://ipc.localhost; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"}},
+ "bundle":{"icon":["icons/icon.png"]}
+}
